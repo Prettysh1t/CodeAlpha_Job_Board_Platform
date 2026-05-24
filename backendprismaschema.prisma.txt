@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EMPLOYER
+  CANDIDATE
+}
+
+enum ApplicationStatus {
+  APPLIED
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  candidate Candidate?
+  employer  Employer?
+}
+
+model Employer {
+  id                  String   @id @default(uuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  companyName         String
+  companyDescription  String?
+  website             String?
+  location            String?
+  industry            String?
+  logo                String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  jobs                Job[]
+}
+
+model Candidate {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName    String
+  phone       String?
+  skills      String[]
+  education   Json?    
+  experience  Json?    
+  resumeUrl   String?
+  linkedin    String?
+  github      String?
+  portfolio   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  applications Application[]
+}
+
+model Job {
+  id                  String   @id @default(uuid())
+  employerId          String
+  employer            Employer @relation(fields: [employerId], references: [id], onDelete: Cascade)
+  title               String
+  description         String
+  requirements        String
+  salaryRange         String?
+  employmentType      String   // Full-time, Part-time, Contract
+  location            String
+  remoteOption        Boolean  @default(false)
+  skillsRequired      String[]
+  experienceLevel     String   // Entry, Mid, Senior
+  applicationDeadline DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  applications        Application[]
+}
+
+model Application {
+  id            String   @id @default(uuid())
+  candidateId   String
+  candidate     Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  jobId         String
+  job           Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  coverLetter   String?
+  resumeUrl     String?
+  status        ApplicationStatus @default(APPLIED)
+  appliedAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([candidateId, jobId]) // Prevent duplicate applications
+}

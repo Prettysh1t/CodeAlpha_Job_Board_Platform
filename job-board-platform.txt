@@ -1,0 +1,33 @@
+job-board-platform/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml          # GitHub Actions CI/CD Pipeline
+├── backend/
+│   ├── src/
+│   │   ├── config/            # Env variables, DB connections
+│   │   ├── controllers/       # Route handlers
+│   │   ├── middlewares/       # Auth, error handling, upload (Multer)
+│   │   ├── models/            # Prisma schema and migrations
+│   │   ├── routes/            # Express routers
+│   │   ├── services/          # Business logic
+│   │   ├── types/             # TS interfaces and types
+│   │   ├── utils/             # Helpers (logger, hash, jwt)
+│   │   ├── app.ts             # Express app setup
+│   │   └── server.ts          # Server entry point
+│   ├── tests/                 # Jest/Supertest unit & integration tests
+│   ├── .env.example
+│   ├── Dockerfile
+│   └── package.json
+├── frontend/
+│   ├── src/
+│   │   ├── app/               # Next.js App Router pages
+│   │   ├── components/        # Reusable UI components
+│   │   ├── hooks/             # Custom React hooks
+│   │   ├── lib/               # Axios instances, utilities
+│   │   ├── store/             # Zustand or Redux state
+│   │   └── types/             # Frontend TS interfaces
+│   ├── tailwind.config.ts
+│   ├── Dockerfile
+│   └── package.json
+├── docker-compose.yml
+└── README.md
