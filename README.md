@@ -13,8 +13,7 @@ A scalable, production-ready Job Board Platform built with Express.js, Node.js, 
 * Node.js (v18+)
 
 ## Quick Start (Docker)
-1. Clone the repository: `git clone <repo-url>`
-2. Copy environment variables: 
+1. Copy environment variables: 
    ```bash
    cp backend/.env.example backend/.env
    cp frontend/.env.example frontend/.env
